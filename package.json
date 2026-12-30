@@ -1,0 +1,13 @@
+{
+  "name": "pong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small browser Pong game against a computer player.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/game.js && node --check src/main.js && npm test"
+  }
+}

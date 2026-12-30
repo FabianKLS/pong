@@ -1,0 +1,219 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #101522;
+  color: #f3f5f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --muted: #9da8ba;
+  --line: #2b3445;
+  --mint: #a7f3d0;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgb(39 54 78 / 45%), transparent 58%),
+    #101522;
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(100% - 40px, 1040px);
+  margin: 0 auto;
+  padding: clamp(32px, 7vh, 68px) 0 28px;
+}
+
+.masthead {
+  margin-bottom: 32px;
+}
+
+.eyebrow,
+.score-label,
+footer {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--mint);
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 78px);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+h1 span {
+  color: var(--mint);
+}
+
+.intro {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.game {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(16 21 34 / 78%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 24%);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 2fr) 1fr;
+  align-items: center;
+  min-height: 104px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.score-side {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.score-side--computer {
+  justify-items: end;
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.score {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.game-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0c111d;
+  touch-action: none;
+}
+
+.game-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.game-controls p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 2px 5px;
+  border: 1px solid #465267;
+  border-radius: 4px;
+  color: #e5e9f0;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mint);
+  color: #10251c;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  background: #c3f8df;
+}
+
+button:focus-visible {
+  outline: 3px solid #f3f5f8;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+footer {
+  margin-top: 22px;
+  color: #69758a;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .shell {
+    width: min(100% - 24px, 1040px);
+    padding-top: 32px;
+  }
+
+  .masthead {
+    margin-bottom: 24px;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr 1.4fr 1fr;
+    min-height: 88px;
+    padding: 14px 16px;
+  }
+
+  .game-status {
+    font-size: 12px;
+  }
+
+  .game-controls {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .game-controls p {
+    line-height: 1.7;
+  }
+}

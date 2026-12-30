@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>Pong — Play against the computer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="src/game.js" defer></script>
+    <script src="src/main.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <p class="eyebrow">ARCADE / 01</p>
+        <h1>Pong<span>.</span></h1>
+        <p class="intro">A quick match against the computer. First to five wins.</p>
+      </header>
+
+      <section class="game" aria-label="Pong game">
+        <div class="scoreboard" aria-label="Score">
+          <div class="score-side">
+            <span class="score-label">YOU</span>
+            <strong id="player-score" class="score" aria-label="Your score">0</strong>
+          </div>
+          <p id="game-status" class="game-status" aria-live="polite">Ready when you are.</p>
+          <div class="score-side score-side--computer">
+            <span class="score-label">COMPUTER</span>
+            <strong id="computer-score" class="score" aria-label="Computer score">0</strong>
+          </div>
+        </div>
+
+        <canvas
+          id="court"
+          width="900"
+          height="560"
+          aria-label="Pong court. Move your pointer, or use the up and down arrow keys or W and S, to move your paddle."
+        ></canvas>
+
+        <div class="game-controls">
+          <p>Move with <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd>. On touch, drag on the court.</p>
+          <button id="game-button" type="button">Start match</button>
+        </div>
+      </section>
+
+      <footer>Built for one more round.</footer>
+    </main>
+  </body>
+</html>
