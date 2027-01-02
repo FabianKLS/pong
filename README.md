@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. No install or build step is needed.
 - **Factory floor:** The first slice is a playable human-versus-computer match. Changes should keep controls, scoring, and a first-to-five finish working. The CI workflow runs the game-logic tests and JavaScript syntax checks on pushes and pull requests.
 - **Factory foundations:** The game has no runtime dependencies, network calls, accounts, or stored player data. Agent instructions live in `AGENTS.md`; core rules and tests are kept in `src/game.js` and `tests/`.
 
-Autonomous changes and merges are out of scope for this starting level. Set a GitHub branch-protection rule requiring the CI check and human review before relying on that gate for pull requests.
+See the [Low autonomy pilot](docs/factory.md) for its scope, working agreement, and outstanding review gates. Autonomous merges are out of scope.
 
 ## Local checks
 
