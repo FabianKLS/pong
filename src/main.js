@@ -8,6 +8,7 @@
   const computerScore = document.getElementById("computer-score");
   const gameStatus = document.getElementById("game-status");
   const gameButton = document.getElementById("game-button");
+  const paddleColor = document.getElementById("paddle-color");
   const keysDown = new Set();
   let state = core.createState();
   let previousTime = 0;
@@ -37,6 +38,7 @@
     }
 
     gameButton.disabled = state.status === "playing";
+    paddleColor.disabled = state.status === "playing" || state.status === "point";
     if (state.status === "point") {
       gameButton.textContent = "Next point";
     } else if (state.status === "complete") {
@@ -64,7 +66,7 @@
     context.stroke();
     context.setLineDash([]);
 
-    context.fillStyle = "#a7f3d0";
+    context.fillStyle = paddleColor.value;
     context.fillRect(36, state.playerY, core.PADDLE_WIDTH, core.PADDLE_HEIGHT);
     context.fillStyle = "#9da8ba";
     context.fillRect(
@@ -108,6 +110,7 @@
   });
 
   window.addEventListener("keydown", function (event) {
+    if (event.target === paddleColor) return;
     const key = event.key.toLowerCase();
     if (["arrowup", "arrowdown", "w", "s"].includes(key)) {
       event.preventDefault();

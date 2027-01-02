@@ -8,6 +8,7 @@ Open `index.html` in a modern browser. No install or build step is needed.
 
 - Move with **Up / Down** or **W / S**.
 - On a touch screen, drag on the court.
+- Choose your paddle color before starting a match or after it ends. The selection stays fixed between points.
 - Select **Start match** and **Next point** to play; **Play again** starts a fresh match.
 
 ## Factory starting point
